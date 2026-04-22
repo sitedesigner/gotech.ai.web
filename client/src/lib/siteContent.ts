@@ -38,6 +38,67 @@ export const solutionCards = [
     description:
       "Build tailored digital systems around your process, user journey, and growth model rather than forcing the business into off-the-shelf tools.",
   },
+  {
+    eyebrow: "07",
+    title: "AI-Powered Website Engine",
+    description:
+      "A done-for-you web presence structured for go-to-market execution, lead capture, and customer support rather than acting like a static brochure.",
+  },
+  {
+    eyebrow: "08",
+    title: "AI Media Employee",
+    description:
+      "A done-for-you media production and marketing management operation powered by AI systems and human creative direction, designed to keep brands showing up consistently without extra headcount.",
+  },
+];
+
+export const featuredServices = [
+  {
+    eyebrow: "07",
+    title: "AI-Powered Website Engine",
+    tagline: "Built for go-to-market. Optimized for marketing, sales, and customer success.",
+    shortDescription:
+      "Your go-to-market foundation. Built for marketing, sales, and customer success from day one. Done for you, live in weeks, optimized ongoing.",
+    longDescription:
+      "Most business websites are digital brochures. This is not that. The Go Tech AI-Powered Website Engine is a done-for-you web presence built specifically for go-to-market execution. Every page is structured around three outcomes: attracting the right buyer, converting interest into action, and supporting your customer after the sale. Built with AI-assisted design, copy, and optimization baked in from day one.",
+    price: "$1,000 setup and $500/month",
+    alternatePrice: "$6,500 paid in full for the year",
+    bestFor:
+      "Best for service businesses, consultants, coaches, and operators who need a site that works as hard as they do.",
+    ctaLabel: "Start your website",
+    ctaHref: "/contact",
+    includes: [
+      "Discovery and brand alignment session",
+      "Full website design and development",
+      "AI-optimized copy for marketing, sales, and customer success flows",
+      "Lead capture and CRM integration",
+      "30-day post-launch support",
+      "Ongoing monthly management, updates, and performance optimization",
+    ],
+  },
+  {
+    eyebrow: "08",
+    title: "AI Media Employee",
+    tagline: "A full media production and marketing operation. Without the full-time hire.",
+    shortDescription:
+      "A full content and media production operation powered by AI. No hire needed. No freelancer chaos. Just consistent, professional content showing up every week across every channel.",
+    longDescription:
+      "Hiring a marketing manager, video producer, content strategist, and social media director costs $150,000 a year or more. Most businesses do not have that budget. Now they do not need it. The Go Tech AI Media Employee is a done-for-you media production and marketing management service powered by AI systems and human creative direction. We handle the content calendar, the video production workflow, the distribution strategy, and the performance reporting, so you show up consistently without burning your team trying to keep up.",
+    price: "$35,000/year",
+    alternatePrice: "Replaces a $150,000+ media and marketing headcount stack",
+    bestFor:
+      "Built for founders, executives, and brands who know content is the engine, but do not have time to run it themselves.",
+    ctaLabel: "Talk about the AI Media Employee",
+    ctaHref: "/contact",
+    includes: [
+      "Dedicated AI-powered content and media production system",
+      "Monthly content calendar and campaign planning",
+      "Video production and editing workflow management",
+      "Omni-channel distribution across LinkedIn, YouTube, email, and social",
+      "Weekly performance reporting and optimization",
+      "Bilingual content capability in English and Spanish",
+    ],
+  },
 ];
 
 export const audiences = [
@@ -118,6 +179,39 @@ export const pricingTiers = [
       "For organizations that need bespoke scoping, cross-functional deployment, or partnership-aligned systems.",
     items: ["Custom solution design", "Strategic partnership packaging", "Tailored implementation roadmap"],
   },
+  {
+    name: "AI-Powered Website Engine",
+    price: "$1,000 setup fee and $500/month ongoing",
+    audience: "Your go-to-market foundation. Done for you.",
+    summary:
+      "Stop losing deals to a website that does not close. The Go Tech Website Engine is designed to generate leads, support your sales team, and serve your customers from one clean AI-optimized web presence.",
+    items: [
+      "Full site build and launch",
+      "AI-assisted copy and structure",
+      "Marketing, sales, and customer success page architecture",
+      "CRM and lead capture integration",
+      "Monthly updates and performance management",
+      "$6,500/year paid in full saves $500",
+    ],
+    category: "Website service",
+  },
+  {
+    name: "AI Media Employee",
+    price: "$35,000/year",
+    audience: "Done-for-you media production and marketing management.",
+    summary:
+      "Your brand needs to show up every week with content that converts. The AI Media Employee makes that happen without adding headcount, managing freelancers, or losing hours you do not have.",
+    items: [
+      "Full media production and content workflow",
+      "Video creation, editing, and distribution",
+      "Content calendar, campaign planning, and scheduling",
+      "Omni-channel publishing and performance tracking",
+      "Weekly reporting with optimization recommendations",
+      "Bilingual content capability in English and Spanish",
+    ],
+    category: "Premium tier",
+    premium: true,
+  },
 ];
 
 export const faqs = [
@@ -161,7 +255,7 @@ export const seoIndustries = [
 export const contactDetails = {
   headline: "What can Go Tech do for your company?",
   supporting:
-    "Start with a direct conversation about your revenue systems, workflows, partnerships, or AI rollout priorities. We will help you identify where the highest operating leverage exists.",
+    "Start with a direct conversation about your revenue systems, workflows, partnerships, website strategy, media operation, or AI rollout priorities. We will help you identify where the highest operating leverage exists.",
 };
 
 export const assetUrls = {

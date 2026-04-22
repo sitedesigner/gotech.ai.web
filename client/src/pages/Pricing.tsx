@@ -1,8 +1,8 @@
-import { CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/SiteLayout";
-import { assetUrls, pricingTiers } from "@/lib/siteContent";
+import { assetUrls, featuredServices, pricingTiers } from "@/lib/siteContent";
 
 /**
  * Design philosophy: Executive Signal Architecture.
@@ -18,10 +18,10 @@ export default function Pricing() {
             Pricing
           </p>
           <h1 className="max-w-xl font-display text-5xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">
-            Clear entry points for different stages of AI adoption.
+            Clear entry points for different stages of AI adoption and execution.
           </h1>
           <p className="max-w-2xl text-base leading-8 text-white/66 sm:text-lg">
-            Pricing exists to make fit easier to assess. Some teams need strategic direction. Others need a broader implementation path. The structure below gives visitors a faster way to understand how Go Tech can engage.
+            Pricing exists to make fit easier to assess. Some teams need strategic direction. Others need a broader implementation path. The structure below now includes strategic tiers plus two concrete service offers for website execution and media operations.
           </p>
           <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 shadow-[0_28px_100px_rgba(0,0,0,0.3)]">
             <img src={assetUrls.pricing} alt="Abstract premium pricing grid visual" className="w-full rounded-[1.5rem] object-cover" />
@@ -35,12 +35,24 @@ export default function Pricing() {
               className={`relative rounded-[1.95rem] border p-7 shadow-[0_24px_100px_rgba(0,0,0,0.22)] ${
                 tier.featured
                   ? "border-[rgba(255,184,77,0.28)] bg-[linear-gradient(180deg,rgba(255,184,77,0.14),rgba(255,255,255,0.04))]"
-                  : "border-white/10 bg-[rgba(255,255,255,0.03)]"
+                  : tier.premium
+                    ? "border-[rgba(119,180,255,0.28)] bg-[linear-gradient(180deg,rgba(119,180,255,0.14),rgba(255,255,255,0.04))]"
+                    : "border-white/10 bg-[rgba(255,255,255,0.03)]"
               }`}
             >
               {tier.featured ? (
                 <div className="absolute right-5 top-5 rounded-full border border-[rgba(255,184,77,0.22)] bg-[rgba(255,184,77,0.08)] px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.28em] text-[var(--signal-amber)]">
                   Recommended
+                </div>
+              ) : null}
+              {tier.premium ? (
+                <div className="absolute right-5 top-5 rounded-full border border-[rgba(119,180,255,0.22)] bg-[rgba(119,180,255,0.08)] px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.28em] text-[rgb(166,208,255)]">
+                  Premium tier
+                </div>
+              ) : null}
+              {!tier.featured && !tier.premium && tier.category ? (
+                <div className="absolute right-5 top-5 rounded-full border border-white/12 bg-white/5 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.28em] text-white/58">
+                  {tier.category}
                 </div>
               ) : null}
               <p className="font-display text-sm uppercase tracking-[0.28em] text-white/42">{tier.audience}</p>
@@ -61,26 +73,53 @@ export default function Pricing() {
       </section>
 
       <section className="border-y border-white/10 bg-white/[0.02]">
-        <div className="container grid gap-6 py-14 lg:grid-cols-3 lg:py-20">
-          {[
-            {
-              title: "Individual",
-              copy: "Best when the need is focus, direction, and an informed first move into AI and workflow design.",
-            },
-            {
-              title: "SMB",
-              copy: "Best for businesses that already know they need operating leverage and want a practical implementation path.",
-            },
-            {
-              title: "Enterprise and custom",
-              copy: "Best for broader initiatives that require governance, coordination, integrations, or strategic partnership packaging.",
-            },
-          ].map((item) => (
-            <div key={item.title} className="rounded-[1.8rem] border border-white/10 bg-white/[0.03] p-7">
-              <h3 className="font-display text-2xl font-semibold text-white">{item.title}</h3>
-              <p className="mt-4 text-sm leading-7 text-white/62 sm:text-base">{item.copy}</p>
-            </div>
-          ))}
+        <div className="container py-16 lg:py-24">
+          <div className="max-w-3xl space-y-5">
+            <p className="font-display text-xs uppercase tracking-[0.34em] text-[var(--signal-amber)]/80">
+              Service offer detail
+            </p>
+            <h2 className="font-display text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
+              Productized offers for companies that need execution, not just advisory positioning.
+            </h2>
+            <p className="text-base leading-8 text-white/64">
+              The new service copy works best when pricing is paired with a clearer explanation of deliverables, buying context, and why each offer exists. This section gives those two offers more commercial weight.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            {featuredServices.map((service) => (
+              <article
+                key={service.title}
+                className="rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))] p-8 shadow-[0_24px_100px_rgba(0,0,0,0.22)]"
+              >
+                <div className="space-y-4">
+                  <span className="rounded-full border border-[rgba(255,184,77,0.22)] bg-[rgba(255,184,77,0.08)] px-4 py-2 font-display text-xs uppercase tracking-[0.3em] text-[var(--signal-amber)]">
+                    {service.title}
+                  </span>
+                  <p className="font-display text-sm uppercase tracking-[0.18em] text-white/46">{service.tagline}</p>
+                  <p className="font-display text-2xl text-white">{service.price}</p>
+                  <p className="text-base leading-8 text-white/64">{service.longDescription}</p>
+                </div>
+                <div className="mt-8 space-y-4">
+                  {service.includes.map((item) => (
+                    <div key={item} className="flex items-start gap-3 text-sm leading-7 text-white/72 sm:text-base">
+                      <CheckCircle2 className="mt-1 size-4 shrink-0 text-[var(--signal-amber)]" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-8 rounded-[1.4rem] border border-white/10 bg-white/[0.03] p-5 text-sm leading-7 text-white/60 sm:text-base">
+                  {service.alternatePrice}
+                </div>
+                <Button asChild className="mt-8 h-13 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-[0_18px_40px_rgba(255,176,82,0.22)]">
+                  <Link href={service.ctaHref}>
+                    {service.ctaLabel}
+                    <ArrowUpRight className="ml-2 size-4" />
+                  </Link>
+                </Button>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -92,7 +131,7 @@ export default function Pricing() {
               If the business case is unique, the right answer is a direct conversation, not a forced package.
             </h2>
             <p className="max-w-2xl text-base leading-8 text-white/66">
-              For partnership-led work, complex rollouts, or cross-functional systems, the custom path keeps the conversation aligned with the actual opportunity.
+              For partnership-led work, complex rollouts, cross-functional systems, or a tailored mix of website, media, and AI operations, the custom path keeps the conversation aligned with the actual opportunity.
             </p>
           </div>
           <Button asChild className="h-14 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground shadow-[0_18px_40px_rgba(255,176,82,0.22)]">

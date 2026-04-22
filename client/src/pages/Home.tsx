@@ -1,15 +1,26 @@
-import { Link } from "wouter";
-import { ArrowUpRight, CheckCircle2, ChevronRight, Layers3, LineChart, RadioTower, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronRight,
+  Layers3,
+  LineChart,
+  RadioTower,
+  ShieldCheck,
+  Sparkles,
+  WandSparkles,
+} from "lucide-react";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/SiteLayout";
 import {
   assetUrls,
   audiences,
   contactDetails,
   faqs,
+  featuredServices,
   partnerships,
   pricingTiers,
   seoIndustries,
@@ -48,7 +59,7 @@ export default function Home() {
                 <br className="hidden sm:block" /> commerce, and operations forward.
               </h1>
               <p className="max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
-                Go Tech helps businesses deploy practical AI, workflow automation, and custom digital systems that reduce friction, support faster decisions, and create operating leverage where it matters.
+                Go Tech helps businesses deploy practical AI, workflow automation, custom digital systems, revenue-ready websites, and media operations that reduce friction, support faster decisions, and create operating leverage where it matters.
               </p>
             </div>
 
@@ -104,7 +115,7 @@ export default function Home() {
               Built from real software capability, reframed for applied AI execution.
             </h2>
             <p className="max-w-lg text-base leading-8 text-white/65">
-              The current Go Tech offering already includes automation, custom platforms, enterprise systems, marketplace work, and mobile solutions. gotech.AI turns those strengths into a sharper operating narrative.
+              The current Go Tech offering already includes automation, custom platforms, enterprise systems, marketplace work, mobile solutions, and now two clear packaged offers built for go-to-market execution.
             </p>
             <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] shadow-[0_28px_100px_rgba(0,0,0,0.3)]">
               <img
@@ -117,14 +128,15 @@ export default function Home() {
 
           <div className="grid gap-5 md:grid-cols-2 md:pt-14">
             {solutionCards.map((card, index) => {
-              const Icon = [Sparkles, ShieldCheck, LineChart, Layers3][index];
+              const icons = [Sparkles, ShieldCheck, LineChart, Layers3, WandSparkles, RadioTower];
+              const Icon = icons[index % icons.length];
               return (
                 <motion.article
                   key={card.title}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  transition={{ duration: 0.5, delay: index * 0.06 }}
                   className="group rounded-[1.9rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))] p-7 shadow-[0_24px_100px_rgba(0,0,0,0.2)] transition-all hover:-translate-y-1 hover:border-[rgba(255,184,77,0.28)]"
                 >
                   <div className="flex items-center justify-between">
@@ -140,6 +152,44 @@ export default function Home() {
                 </motion.article>
               );
             })}
+          </div>
+        </section>
+
+        <section className="border-y border-white/10 bg-white/[0.02]">
+          <div className="container py-14 lg:py-24">
+            <div className="grid gap-6 lg:grid-cols-2">
+              {featuredServices.map((service, index) => (
+                <motion.article
+                  key={service.title}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  className="rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))] p-8 shadow-[0_24px_90px_rgba(0,0,0,0.22)]"
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="font-display text-xs uppercase tracking-[0.34em] text-[var(--signal-amber)]/80">
+                      Featured offer {service.eyebrow}
+                    </p>
+                    <span className="rounded-full border border-white/10 px-4 py-1.5 text-xs uppercase tracking-[0.24em] text-white/46">
+                      {service.price}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 font-display text-3xl font-semibold text-white">{service.title}</h3>
+                  <p className="mt-3 text-sm uppercase tracking-[0.18em] text-white/46">{service.tagline}</p>
+                  <p className="mt-5 max-w-2xl text-base leading-8 text-white/64">{service.shortDescription}</p>
+                  <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-sm leading-7 text-white/50">{service.alternatePrice}</p>
+                    <Button asChild variant="outline" className="rounded-full border-white/14 bg-white/4 px-6 text-white/88 hover:bg-white/10 hover:text-white">
+                      <Link href={service.ctaHref}>
+                        {service.ctaLabel}
+                        <ChevronRight className="ml-2 size-4" />
+                      </Link>
+                    </Button>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -256,7 +306,7 @@ export default function Home() {
                 Clear qualification paths for every stage of adoption.
               </h2>
               <p className="max-w-lg text-base leading-8 text-white/64">
-                The site includes a dedicated pricing page with individual, SMB, enterprise, and custom options so visitors can move from curiosity to fit assessment without guesswork.
+                The site includes a dedicated pricing page with strategic tiers plus productized offers for websites and media operations so visitors can move from curiosity to fit assessment without guesswork.
               </p>
               <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] shadow-[0_28px_100px_rgba(0,0,0,0.3)]">
                 <img
@@ -274,12 +324,19 @@ export default function Home() {
                   className={`relative rounded-[1.9rem] border p-7 shadow-[0_24px_90px_rgba(0,0,0,0.22)] ${
                     tier.featured
                       ? "border-[rgba(255,184,77,0.28)] bg-[linear-gradient(180deg,rgba(255,184,77,0.14),rgba(255,255,255,0.04))]"
-                      : "border-white/10 bg-[rgba(255,255,255,0.03)]"
+                      : tier.premium
+                        ? "border-[rgba(119,180,255,0.28)] bg-[linear-gradient(180deg,rgba(119,180,255,0.14),rgba(255,255,255,0.04))]"
+                        : "border-white/10 bg-[rgba(255,255,255,0.03)]"
                   }`}
                 >
                   {tier.featured ? (
                     <div className="absolute right-5 top-5 rounded-full border border-[rgba(255,184,77,0.22)] bg-[rgba(255,184,77,0.08)] px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.28em] text-[var(--signal-amber)]">
                       Core fit
+                    </div>
+                  ) : null}
+                  {tier.premium ? (
+                    <div className="absolute right-5 top-5 rounded-full border border-[rgba(119,180,255,0.22)] bg-[rgba(119,180,255,0.08)] px-3 py-1 text-[0.65rem] font-medium uppercase tracking-[0.28em] text-[rgb(166,208,255)]">
+                      Premium tier
                     </div>
                   ) : null}
                   <p className="font-display text-sm uppercase tracking-[0.28em] text-white/42">{tier.audience}</p>
