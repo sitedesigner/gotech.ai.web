@@ -3,3 +3,9 @@
 - [x] Update shared site content structures to support the new offerings and pricing entries.
 - [x] Revise page layouts so the new offerings feel native to the existing executive design system.
 - [x] Validate the updated site in the browser and save a new checkpoint.
+- [ ] Add the requested copyright line to the footer: All Rights Reserved, Copyright 2026. Go Technology Solutions, LLC DBA gotech.ai.
+- [ ] Add the requested copyright line to the footer: All Rights Reserved, Copyright 2026. Go Technology Solutions, LLC DBA gotech.ai.
+- [ ] Integrate Google Analytics into the website so visitor traffic sources and site usage can be tracked.
+- [ ] Add the requested copyright line to the footer: All Rights Reserved, Copyright 2026. Go Technology Solutions, LLC DBA gotech.ai.
+- [ ] Integrate Google Analytics into the website so visitor traffic sources and site usage can be tracked.
+- [ ] Export the website codebase to a publicly accessible GitHub repository.

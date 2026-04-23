@@ -123,6 +123,9 @@ export function SiteLayout({ children }: PropsWithChildren) {
               </div>
             </div>
           </div>
+          <div className="border-t border-white/10 pt-6 text-sm text-white/45 lg:col-span-2">
+            All Rights Reserved, Copyright 2026. Go Technology Solutions, LLC DBA gotech.ai
+          </div>
         </div>
       </footer>
     </div>
